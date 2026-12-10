@@ -1,0 +1,394 @@
+/* Reset básico y tipografía */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f4f6f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* Encabezado */
+header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 28px 25px 52px;
+}
+
+/* Logo centrado en círculo */
+.logo-centro {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.logo-perron {
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Menú de navegación */
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #f8fafc;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: all 0.2s ease;
+}
+
+.menu a:hover,
+.menu a.activo {
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+.menu a:hover {
+    transform: translateY(-1px);
+}
+
+/* Texto principal del encabezado */
+.hero-text {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-text h2 {
+    font-size: 2.15rem;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.hero-text p {
+    color: #cbd5e1;
+    margin-top: 10px;
+    font-size: 1.05rem;
+}
+
+/* Contenido principal */
+.main-content {
+    max-width: 900px;
+    margin: -26px auto 40px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Tarjetas informativas (index) */
+.carta-de-infomracion {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.icono {
+    font-size: 2.1rem;
+    background-color: #eff6ff;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-body {
+    flex: 1;
+}
+
+.card-body h2 {
+    color: #0f172a;
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+/* Listas */
+.lista-prevencion {
+    padding-left: 22px;
+}
+
+.lista-prevencion li {
+    margin-bottom: 10px;
+    color: #334155;
+}
+
+.lista-prevencion li:last-child {
+    margin-bottom: 0;
+}
+
+.lista-prevencion li strong {
+    color: #0f172a;
+}
+
+/* Formulario unificado en un solo bloque */
+#form-acoso {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+    width: 100%;
+}
+
+.pregunta-texto {
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 1.03rem;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.pregunta-texto:first-child {
+    margin-top: 0;
+}
+
+.opciones {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #334155;
+    font-weight: 500;
+    font-size: 0.96rem;
+    cursor: pointer;
+}
+
+.opcion input[type="radio"] {
+    accent-color: #1e3a8a;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+/* Botones principales (index y formulario) */
+.btn-denunciar,
+.btn-enviar {
+    display: inline-block;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-denunciar {
+    margin-top: 8px;
+}
+
+.btn-enviar {
+    display: block;
+    margin: 28px auto 0;
+    padding: 13px 32px;
+    font-size: 1rem;
+}
+
+.btn-denunciar:hover,
+.btn-enviar:hover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 24px 15px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+    .carta-de-infomracion {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    #form-acoso {
+        padding: 20px;
+    }
+
+    .hero-text h2 {
+        font-size: 1.65rem;
+    }
+
+    .logo-perron {
+        width: 80px;
+        height: 80px;
+    }
+
+    .btn-enviar {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.ayuda-texto {
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+}
+
+.textarea-caso {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 130px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.textarea-caso:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.contador-caso {
+    text-align: right;
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+/* Tarjetas de inicio de sesión y registro */
+.auth-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.auth-card h2 {
+    color: #0f172a;
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+}
+
+.auth-sub {
+    color: #64748b;
+    font-size: 0.94rem;
+    margin-bottom: 20px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.campo-form label {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.95rem;
+}
+
+.campo-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.96rem;
+}
+
+.campo-form input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.auth-btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.auth-pie {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.92rem;
+    color: #475569;
+}
+
+.auth-pie a {
+    color: #1e3a8a;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-pie a:hover {
+    text-decoration: underline;
+}
+
+.alerta {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}

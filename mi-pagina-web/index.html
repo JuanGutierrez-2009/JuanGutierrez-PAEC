@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Denunciando Acoso</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo-centro">
+            <img src="logo.jpg" alt="Logotipo" class="logo-perron"/>
+        </div>
+
+        <div class="hero-text">
+            <h2>Dile no al acoso</h2>
+            <p>Una comunidad segura comienza con el respeto. Inicia sesión para continuar.</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="auth-card">
+            <h2>Iniciar sesión</h2>
+            <p class="auth-sub">Ingresa tu usuario y contraseña para acceder al sitio.</p>
+
+            <div id="alerta-login" class="alerta" style="display: none;"></div>
+
+            <form id="form-login" action="login.php" method="POST">
+                <div class="campo-form">
+                    <label for="login-alias">Usuario</label>
+                    <input type="text" id="login-alias" name="alias" placeholder="Ej. estudiante_anonimo" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" name="password" placeholder="Escribe tu contraseña" required>
+                </div>
+
+                <button type="submit" class="btn-enviar auth-btn">Ingresar</button>
+            </form>
+
+            <p class="auth-pie">
+                ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Proyecto escolar de bullying.</p>
+    </footer>
+</body>
+</html>

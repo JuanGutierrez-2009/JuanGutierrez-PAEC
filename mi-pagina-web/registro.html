@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Denunciando Acoso</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo-centro">
+            <img src="logo.jpg" alt="Logotipo" class="logo-perron"/>
+        </div>
+
+        <div class="hero-text">
+            <h2>Crea tu cuenta anónima</h2>
+            <p>Usa un alias y una contraseña para identificar tu participación de forma segura.</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="auth-card">
+            <h2>Registro</h2>
+            <p class="auth-sub">El nombre de usuario no tiene que ser tu nombre real.</p>
+
+            <div id="alerta-registro" class="alerta" style="display: none;"></div>
+
+            <form id="form-registro" action="registro.php" method="POST">
+                <div class="campo-form">
+                    <label for="reg-alias">Usuario</label>
+                    <input type="text" id="reg-alias" name="alias" placeholder="Elige un alias" required>
+                </div>
+
+                <div class="campo-form">
+                    <label for="reg-password">Contraseña</label>
+                    <input type="password" id="reg-password" name="password" minlength="8" placeholder="Mínimo 8 caracteres" required>
+                </div>
+
+                <button type="submit" class="btn-enviar auth-btn">Crear cuenta</button>
+            </form>
+
+            <p class="auth-pie">
+                ¿Ya tienes cuenta? <a href="index.html">Ya tengo cuenta, ir a iniciar sesión</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Proyecto escolar de bullying.</p>
+    </footer>
+</body>
+</html>
