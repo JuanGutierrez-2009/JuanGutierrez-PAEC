@@ -49,5 +49,20 @@
     <footer>
         <p>Proyecto escolar de bullying.</p>
     </footer>
+
+    <script>
+        const paramsRegistro = new URLSearchParams(window.location.search);
+        const alertaRegistro = document.getElementById("alerta-registro");
+        const errorReg = paramsRegistro.get("error");
+        const mensajesReg = {
+            alias: "El alias debe tener entre 3 y 50 caracteres (solo letras, números, _, . o -).",
+            password: "La contraseña debe tener al menos 8 caracteres.",
+            existe: "Ese nombre de usuario ya está registrado. Elige otro."
+        };
+        if (alertaRegistro && errorReg && mensajesReg[errorReg]) {
+            alertaRegistro.textContent = mensajesReg[errorReg];
+            alertaRegistro.style.display = "block";
+        }
+    </script>
 </body>
 </html>

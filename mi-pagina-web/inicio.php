@@ -4,6 +4,8 @@ if (!isset($_SESSION["id_usuario"])) {
     header("Location: index.html");
     exit;
 }
+
+$aliasSeguro = htmlspecialchars($_SESSION["nom_usuario"] ?? "Usuario", ENT_QUOTES, "UTF-8");
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -28,7 +30,7 @@ if (!isset($_SESSION["id_usuario"])) {
 
         <div class="hero-text">
             <h2>Dile no al acoso</h2>
-            <p>Una comunidad segura comienza con el respeto.</p>
+            <p>Hola, <strong><?= $aliasSeguro ?></strong>. Una comunidad segura comienza con el respeto.</p>
         </div>
     </header>
 

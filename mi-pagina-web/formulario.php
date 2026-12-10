@@ -4,6 +4,17 @@ if (!isset($_SESSION["id_usuario"])) {
     header("Location: index.html");
     exit;
 }
+
+$aliasSeguro = htmlspecialchars($_SESSION["nom_usuario"] ?? "Usuario", ENT_QUOTES, "UTF-8");
+$enviado = isset($_GET["enviado"]) && $_GET["enviado"] === "1";
+$errorCodigo = $_GET["error"] ?? "";
+
+$mensajeError = "";
+if ($errorCodigo === "incompleto") {
+    $mensajeError = "Por favor responde todas las preguntas (1 a 26) con 'Sí' o 'No'.";
+} elseif ($errorCodigo === "longitud") {
+    $mensajeError = "El relato o comentario no puede superar los 1,000 caracteres.";
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -28,11 +39,19 @@ if (!isset($_SESSION["id_usuario"])) {
 
         <div class="hero-text">
             <h2>Cuentanos tu situación</h2>
-            <p>Responde este formulario con sinceridad para conocer cómo se vive la convivencia y el respeto en el plantel.</p>
+            <p>Participante: <strong><?= $aliasSeguro ?></strong>. Responde este formulario con sinceridad para conocer cómo se vive la convivencia y el respeto en el plantel.</p>
         </div>
     </header>
 
     <main class="main-content">
+        <?php if ($enviado): ?>
+            <p class="mensaje-exito">Tus respuestas se guardaron correctamente.</p>
+        <?php endif; ?>
+
+        <?php if ($mensajeError !== ""): ?>
+            <p class="mensaje-error"><?= htmlspecialchars($mensajeError, ENT_QUOTES, "UTF-8") ?></p>
+        <?php endif; ?>
+
         <form id="form-acoso" action="procesar.php" method="POST">
 
             <p class="pregunta-texto">1. ¿Sabes lo que es el acoso (bullying)?</p>
@@ -214,5 +233,12 @@ if (!isset($_SESSION["id_usuario"])) {
             });
         }
     </script>
+    <script>
+        const paramsEnvio = new URLSearchParams(window.location.search);
+        if (paramsEnvio.get("enviado") === "1") {
+            alert("Tus respuestas se guardaron correctamente.");
+        }
+    </script>
+
 </body>
 </html>

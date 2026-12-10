@@ -49,5 +49,14 @@
     <footer>
         <p>Proyecto escolar de bullying.</p>
     </footer>
+
+    <script>
+        const paramsLogin = new URLSearchParams(window.location.search);
+        const alertaLogin = document.getElementById("alerta-login");
+        if (alertaLogin && paramsLogin.get("error") === "credenciales") {
+            alertaLogin.textContent = "Usuario o contraseña incorrectos (usa de 3 a 50 caracteres: letras, números, _, . o -).";
+            alertaLogin.style.display = "block";
+        }
+    </script>
 </body>
 </html>

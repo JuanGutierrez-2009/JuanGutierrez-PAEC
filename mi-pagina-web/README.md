@@ -15,15 +15,15 @@
   * `[Loghan Eduardo Estrada García - Rol: Desarrollo Full-Stack]`
 * **Grupo y Turno:** `[5º Semestre - Grupo F]`
 * **Profesor(a):** `[Dunia Luna Martinez]`
-* **Enlace al Repositorio en GitHub:** `[Insertar enlace al repositorio de GitHub]`
-* **Enlace al Sitio Web Publicado:** `[Insertar enlace del hosting de producción]`
+* **Enlace al Repositorio en GitHub:** `[https://github.com/JuanGutierrez-2009/JuanGutierrez-PAEC]`
+* **Enlace al Sitio Web Publicado:** `[https://jl2009bullying.gamer.free/]`
 
 ---
 
 ## 🎯 2. Descripción General y Propósito del Sitio
 
 ### 2.1 ¿Qué es este sitio web?
-`[COMPLETAR AQUÍ: Escribe un párrafo de 4 a 6 líneas explicando la funcionalidad general del sitio. Ejemplo: Plataforma interactiva diseñada para concientizar a los estudiantes sobre la convivencia escolar, permitiendo a los usuarios enviar mensajes de apoyo y reportes anónimos almacenados en una base de datos segura.]`
+`[Es una sección donde estudiantes o jovenes pueden ser libres de denunciar anonimamente situaciones que esten viviendo de acoso. También es una herramienta útil para maestros ya que les ayuda a conocer la situacion de convivencia en la que se encuentra la institución]`
 
 ### 2.2 Problema que resuelve
 * `[COMPLETAR AQUÍ: Punto 1 - Canal digital seguro y anónimo para reportar situaciones de convivencia.]`
