@@ -86,35 +86,35 @@ mi-pagina-web/
 1. **Clonar Repositorio:**
    ```bash
    cd C:/xampp/htdocs/
-   git clone [URL-DE-TU-REPOSITORIO]
+   git clone [https://github.com/JuanGutierrez-2009/JuanGutierrez-PAEC.git]
    ```
 2. **Iniciar Servidores en XAMPP Control Panel:** Iniciar Apache y MySQL.
 3. **Importar Base de Datos:**
-   * Entrar a `http://localhost/phpmyadmin`.
-   * Crear base de datos local e importar `schema.sql`.
-4. **Verificar `db.php` Local:**
+   * Entrar a `http://localhost/phpmyadmin/`.
+   * Crear base de datos local `jl2009bullying`  e importar `formulario.sql` y `usuarios.sql`.
+4. **Verificar `conexion.php` Local:**
    ```php
    $host = 'localhost';
-   $dbname = 'cbtis_web';
+   $dbname = 'jl2009bullying';
    $user = 'root';
    $password = '';
    ```
-5. **Prueba en Navegador:** Abrir `http://localhost/tu_proyecto/index.php`.
+5. **Prueba en Navegador:** Abrir `http://localhost/mi-pagina-web/index.html`.
 
 ---
 
 ## 🚀 6. Guía de Despliegue en Producción (InfinityFree + FileZilla)
 
 1. **Crear Base de Datos Remota:** En InfinityFree ⟶ MySQL Databases ⟶ Abrir phpMyAdmin ⟶ Ejecutar script SQL de la tabla.
-2. **Actualizar `db.php` para Producción:**
+2. **Actualizar `conexion.php` para Producción:**
    ```php
-   $host     = "sqlXXX.infinityfree.com";
-   $dbname   = "epiz_XXXX_web";
-   $user     = "epiz_XXXX";
-   $password = "CLAVE_ASIGNADA";
+   $host     = "sql308.infinityfree.com";
+   $dbname   = "if0_43418167_j2009bullyingdatabase";
+   $user     = "if0_43418167";
+   $password = "2uRUJIGdHxcfn4";
    ```
 3. **Subir por FTP en FileZilla:**
-   * Conectar con Servidor FTP (`ftpupload.net`), Usuario (`epiz_XXXX`), Puerto 21.
+   * Conectar con Servidor FTP (`ftpupload.net`), Usuario (`if0_43418167`), Puerto 21.
    * Transferir todos los archivos locales dentro de la carpeta pública **`htdocs`**.
    * Confirmar que el archivo inicial sea `index.php`.
 
@@ -122,24 +122,39 @@ mi-pagina-web/
 
 ## 🛡️ 7. Arquitectura de Datos y Seguridad Web
 
-### 7.1 Esquema de la Tabla `mensajes`
+### 7.1 Esquema de la Tabla `usuarios`
 |    Campo  |       Tipo     |     Llave   |           Descripción            |
 | :--- | :--- | :--- | :--- |
-| `id`      | `INT`          | Primary Key | Autoincremental                  |
-| `mensaje` | `VARCHAR(500)` | NOT NULL    | Texto ingresado por el usuario   |
-| `fecha`   | `TIMESTAMP`    | DEFAULT     | Timestamp de registro automático |
+| `id_usuario`      | `INT`          | Primary Key | Autoincremental                  |
+| `nom_usuario` | `VARCHAR(500)` | NOT NULL    |   |
+| `contrasena`   | `VARCHAR(255)`    | NOT NULL     |  |
+| `creado_en`   | `TIMESTAMP`    | DEFAULT     | CURRENT_TIMESTAMP |
+
+### 7.1.2 Esquema de la Tabla `formulario`
+| Campo | Tipo | Llave / Restricción | Descripción |
+| :--- | :--- | :--- | :--- |
+| `id_formulario` | `INT` | Primary Key | Autoincremental |
+| `id_usuario` | `INT` | Foreign Key (`NOT NULL`) | Referencia a `usuarios(id_usuario)` (`ON DELETE CASCADE`) |
+| `p1` – `p26` | `VARCHAR(5)` | NOT NULL | Respuestas de opción múltiple (preguntas 1 a 26) |
+| `p27` | `VARCHAR(1000)` | NULL | Respuesta abierta o comentario final (pregunta 27) |
+| `enviado_en` | `TIMESTAMP` | DEFAULT | `CURRENT_TIMESTAMP` (Fecha y hora de envío) |
+
 
 ### 7.2 Medidas de Seguridad
-1. **Consultas Preparadas PDO:** Evitan la manipulación directa de sentencias SQL en PHP.
-2. **Sanitización XSS:** Aplicación de `htmlspecialchars()` en salidas de texto.
-3. **Validación Doble Capa:** HTML5 en cliente + PHP en servidor.
+1. **Consultas Preparadas PDO:** Evitan la inyección SQL al separar las consultas de los datos que ingresa el usuario en login.php, registro.php y procesar.php.*
+2. **Sanitización XSS:** Aplicación de htmlspecialchars() en salidas de texto.*
+3. **Validación Doble Capa:** Restricciones HTML5 en el cliente, required, minlength y maxlength combinadas con una validación estricta en PHP en el servidor.*
+4. **Cifrado de Contraseñas:** Uso de password_hash() al registrar a los usuarios y password_verify() al iniciar sesión, sin almacenar claves en texto plano.*
+5. **Control de Sesiones:** Verificación de sesión activa "$_SESSION" en páginas internas, inicio.php, formulario.php y contacto.php y regeneración de identificador con session_regenerate_id(true) al autenticar.*
 
 ---
 
 ## 📊 8. Control de Calidad: Pruebas y Rendimiento
 
-* **Pruebas Funcionales:** Verificación de envíos correctos y bloqueo de campos vacíos.
-* **Auditoría Lighthouse:** Puntuación de rendimiento \(\ge 85\), carga \(< 3\) segundos e imágenes optimizadas en WebP.
+* **Pruebas Funcionales:** Verificación de envíos correctos y bloqueo de campos vacíos además de añadir un requerimiento de autentificarte con un alias y una verificación de que tienes iniciada la sesión al momento de ingresar de manera https a un sitio que normalmente debería estar restringido si no tienes una cuenta activa.
+* **Auditoría Lighthouse:** Puntuación de rendimiento en escritorio \(\ge 99\), accesibilidad \(\ge 93\), recomendaciones \(\ge 100\), SEO \(\ge 91\), carga \(1.2s < 3\) segundos, e imágenes \(0.4s < 3\) optimizadas en WebP.
+
+Puntuación de rendimiento en celular \(\ge 99\), accesibilidad \(\ge 93\), recomendaciones \(\ge 100\), SEO \(\ge 91\), carga \(2.6 < 3\) segundos \(1.2 < 3\) e imágenes \(1.5s < 3\) optimizadas en WebP.
 
 ---
 
