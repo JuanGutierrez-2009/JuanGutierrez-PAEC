@@ -14,7 +14,7 @@
   * `[Angel Samadhy Bautista Rangel - Rol: Desarrollo Full-Stack]`
   * `[Loghan Eduardo Estrada García - Rol: Desarrollo Full-Stack]`
 * **Grupo y Turno:** `[5º Semestre - Grupo F]`
-* **Profesor(a):** `[Dunia Luna Martinez]`
+* **Profesor(a):** `[Dunia Luna Martínez]`
 * **Enlace al Repositorio en GitHub:** `[https://github.com/JuanGutierrez-2009/JuanGutierrez-PAEC]`
 * **Enlace al Sitio Web Publicado:** `[https://jl2009bullying.gamer.free/]`
 
@@ -23,15 +23,15 @@
 ## 🎯 2. Descripción General y Propósito del Sitio
 
 ### 2.1 ¿Qué es este sitio web?
-`[Es una sección donde estudiantes pueden ser libres de denunciar anonimamente situaciones que esten viviendo de acoso o bullying. También es una herramienta útil para maestros y directivos del plantel ya que les ayuda a conocer la situacion de convivencia en la que se encuentra la institución y poder ayudar de alguna manera a mejorar la convivencia entre la comunidad estudiantil.]`
+`[Es una sección donde estudiantes pueden ser libres de denunciar anonimamente situaciones que esten viviendo de acoso o bullying. También es una herramienta útil para maestros y directivos del plantel ya que les ayuda a conocer la situación de convivencia en la que se encuentra la institución y poder ayudar de alguna manera a mejorar la interacción entre la comunidad estudiantil.]`
 
 ### 2.2 Problema que resuelve
 * `[Permite que los estudiantes mediante un alias(sin exponer su identidad real) puedan sentirse libres de exponer como viven la convivencia y el respeto dentro del plantel, pudiendo denunciar situaciones de bullying.]`
-* `[Reune además información sobre el conocimiento de la comunidad acerca del bullying, les da una breve orientación de acciones en casa o en la escuela para prevenir situaciones de acoso y en caso de ser victima proporciona contactos de ayuda.]`
+* `[ Además reúne información sobre el conocimiento de la comunidad acerca del bullying, les da una breve orientación de acciones en casa o en la escuela para prevenir situaciones de acoso y en caso de ser víctima proporciona contactos de ayuda.]`
 
 ### 2.3 Público Objetivo
-1. **Jovenes estudiantes de entre 12 a 18 años:** Para informarse acerca del bullying, enviar mensajes anonimos de situaciones de acoso que esten viviendo y proporcionarles apoyo .
-2. **Docentes y Orientadores:** Para conocer las situaciones que ocurren entre la comunidad estudiantil y tomar accion.
+1. **Jovenes estudiantes de entre 12 a 18 años:** Para informarse acerca del bullying, enviar mensajes anónimos de situaciones de acoso que estén viviendo y proporcionarles apoyo .
+2. **Docentes y Orientadores:** Para conocer las situaciones que ocurren entre la comunidad estudiantil y tomar acción.
 
 ---
 
@@ -73,10 +73,10 @@ mi-pagina-web/
 * **`conexion.php`**: Configura la conexión a la base de datos MySQL mediante **PDO**, avisando en caso de errores, el retorno asociativo por defecto (`FETCH_ASSOC`) y desactivando la emulación de consultas preparadas para prevenir inyecciones SQL.
 * **`index.html` y `login.php`**: Gestiona el acceso al sistema. `index.html` presenta el formulario de inicio de sesión y muestra alertas ante errores, mientras que `login.php` valida la credencial del alias, verifica la contraseña cifrada con `password_verify()`, regenera el ID de sesión e inicia la sesión mostrando `inicio.php`.
 * **`registro.html` y `registro.php`**: Permiten crear una cuenta mediante un alias anónimo y una contraseña de al menos 8 caracteres. `registro.php` verifica que el alias no exista previamente en la base de datos en la tabla `usuarios`, encripta la contraseña con `password_hash()` y abre la sesión automáticamente.
-* **`inicio.php`**: Pantalla principal protegida por sesión para obligar al usuario a iniciar sesion antes de entrar, muestra también informacion explica qué es el bullying y presenta medidas de prevención.
+* **`inicio.php`**: Pantalla principal protegida por sesión para obligar al usuario a iniciar sesión antes de entrar, muestra también información, explica qué es el bullying y presenta medidas de prevención.
 * **`formulario.php` y `procesar.php`**: `formulario.php` muestra el cuestionario de 26 preguntas cerradas, el campo de texto opcional y las alertas de confirmación o error; `procesar.php` valida las respuestas en el servidor y las inserta en la tabla `formulario`.
 * **`contacto.php`**: Página de información protegida por el inicio de sesión que muestra lineas de información y ayuda profesional.
-* **`estilos.css`**: Hoja de estilos que define el aspecto visual del sitio, las tarjetas informativas, los formularios, la adaptación responsiva a dispositivos móviles y mas cosas.
+* **`estilos.css`**: Hoja de estilos que define el aspecto visual del sitio, las tarjetas informativas, los formularios, la adaptación responsiva a dispositivos móviles y más elementos que aydan al atractivo visual de la página.
  
 
 ---
@@ -109,7 +109,7 @@ mi-pagina-web/
 2. **Actualizar `conexion.php` para Producción:**
    ```php
    $host     = "sql308.infinityfree.com";
-   $dbname   = "if0_43418167_j2009bullyingdatabase";
+   $dbname   = "if0_43418167_jl2009bullyingdatabase";
    $user     = "if0_43418167";
    $password = "2uRUJIGdHxcfn4";
    ```
@@ -126,7 +126,7 @@ mi-pagina-web/
 |    Campo  |       Tipo     |     Llave   |           Descripción            |
 | :--- | :--- | :--- | :--- |
 | `id_usuario`      | `INT`          | Primary Key | Autoincremental                  |
-| `nom_usuario` | `VARCHAR(500)` | NOT NULL    |   |
+| `nom_usuario` | `VARCHAR(50)` | NOT NULL    |   |
 | `contrasena`   | `VARCHAR(255)`    | NOT NULL     |  |
 | `creado_en`   | `TIMESTAMP`    | DEFAULT     | CURRENT_TIMESTAMP |
 
@@ -171,4 +171,4 @@ git push origin main
 
 ## 📝 10. Conclusiones
 
-Documentación técnica estructurada para mantener la trazabilidad, seguridad y despliegue del proyecto web.
+En conclusión esta página web está bien estructurada, funciona correctamente, el analísis de google ligthouse arrojó buenos resultados en el testeo general de rendimiento y cumple con las medidas de seguridad básicas, se trabajó de manera local con xampp y una vez obtenidos resultados los resultados favorables del funcionamiento se subió a un hosting gratuito en la web. Esta página creó un espacio seguro donde los jóvenes pueden expresar situaciones de convivencia inadecuada (bullying) y las autoridades educativas pueden enterarse de los casos y tomar medidas para concientizar a la población estudiantil sobre las consecuencias que tiene el acoso escolar.
